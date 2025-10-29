@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday GUDULUU ❤</title>
+  <style>
+    :root{--bg1:#ff9a9e;--bg2:#fad0c4;--accent:#ffe66d}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));overflow:hidden;color:#222}
+
+    .intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ffb6c1,#ffe5ec);z-index:1000;animation:introFade 5s forwards;}
+    .intro h1{font-size:60px;color:#fff;text-shadow:2px 2px 8px rgba(0,0,0,0.3);opacity:0;animation:fadeInUp 2s ease forwards;}
+    .intro p{font-size:24px;color:#fff;opacity:0;animation:fadeInUp 2s 2s ease forwards;}
+    @keyframes introFade{0%{opacity:1}80%{opacity:1}100%{opacity:0;visibility:hidden;}}
+    @keyframes fadeInUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+    .card{width:min(920px,94vw);height:min(620px,86vh);background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(6px);border-radius:22px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,0.15);
+      position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.12);opacity:0;animation:showCard 6s forwards;}
+    @keyframes showCard{0%{opacity:0}60%{opacity:0}100%{opacity:1}}
+
+    header{display:flex;gap:16px;align-items:center}
+    .avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      animation: avatarPulse 3s infinite ease-in-out;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @keyframes avatarPulse {
+      0%   { transform: scale(1); box-shadow: 0 0 10px rgba(0,0,0,0.15); }
+      50%  { transform: scale(1.05); box-shadow: 0 0 20px rgba(0,0,0,0.25); }
+      100% { transform: scale(1); box-shadow: 0 0 10px rgba(0,0,0,0.15); }
+    }
+
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 0;opacity:0.95}
+
+    .stage{position:absolute;left:0;right:0;top:120px;bottom:0;padding:24px;display:flex;gap:20px}
+    .left{width:48%;position:relative}
+    .right{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+
+    .message{font-size:22px;line-height:1.4;color:white;text-shadow:1px 1px 3px rgba(0,0,0,0.3);}
+    .type{white-space:pre-wrap;min-height:200px;transition:opacity 0.8s ease;}
+
+    .balloon{position:absolute;width:72px;height:96px;border-radius:60% 60% 60% 60% / 65% 65% 35% 35%;
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    .balloon::after{content:'';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+      width:2px;height:26px;background:rgba(0,0,0,0.08)}
+    .b1{left:6%;top:20%;background:linear-gradient(180deg,#ff6b6b,#ff9a9e);animation:float 6s ease-in-out infinite}
+    .b2{left:28%;top:48%;background:linear-gradient(180deg,#6bc1ff,#7fe0ff);animation:float 7s ease-in-out .5s infinite}
+    .b3{left:12%;top:62%;background:linear-gradient(180deg,#ffd36b,#ffec99);animation:float 5.5s ease-in-out 1s infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+    .hearts{position:absolute;right:18px;top:18px;display:flex;gap:6px}
+    .heart{width:28px;height:28px;background:linear-gradient(180deg,#ff7bac,#ff4d6d);
+      clip-path:polygon(50% 15%,61% 6%,75% 8%,88% 22%,88% 40%,72% 59%,50% 79%,28% 59%,12% 40%,12% 22%,25% 8%,39% 6%);
+      opacity:.9;transform-origin:center;animation:pop .9s ease-in-out infinite}
+    .heart:nth-child(2){animation-delay:.15s}
+    .heart:nth-child(3){animation-delay:.3s}
+    @keyframes pop{0%{transform:scale(.85) translateY(0)}50%{transform:scale(1.18) translateY(-6px)}100%{transform:scale(.9) translateY(0)}}
+
+    .controls{
+      position:absolute;
+      bottom:25px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+
+    button{
+      background:rgba(255,255,255,0.9);
+      border:0;
+      padding:10px 20px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .2s, background .3s;
+      color:#6989ff;
+    }
+    button:hover{
+      transform:scale(1.1);
+      background:#e8edff;
+    }
+
+    #confetti{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1 id="introName">Happy Birthday</h1>
+    <p>🎉 A special surprise is coming... 🎂</p>
+  </div>
+
+  <div class="card" role="main">
+    <header>
+      <div class="avatar" id="avatar">
+        <img src="https://img.freepik.com/premium-photo/cartoon-illustration-couple-love_859451-1537.jpg?w=2000" alt="Couple Love" />
+      </div>
+      <div>
+        <h1 id="wishHeading">Happy Birthday, GUDULUU😘🤍</h1>
+        <p class="lead">Welcome to your 21st birthday 🎂</p>
+      </div>
+      <div class="hearts"><div class="heart"></div><div class="heart"></div><div class="heart"></div></div>
+    </header>
+
+    <section class="stage">
+      <div class="left">
+        <div class="balloon b1">💖</div>
+        <div class="balloon b2">🎉</div>
+        <div in="b3" class="balloon b3">😘</div>
+        <canvas id="confetti"></canvas>
+      </div>
+
+      <div class="right">
+        <div class="message"><div class="type" id="typewriter"></div></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="confettiToggle">Touch This 💫</button>
+      <button id="playBtn">Play 🎵 & Celebrate</button>
+    </div>
+  </div>
+
+<script>
+const sentences = [
+  "Happy birthday to you my beautiful girlfriend 😘😚",
+  "Happiest birthday to someone so sweet! Words aren’t enough to let you know what you mean to me 🤍😚",
+  "Your presence, love, and smile all make me go crazy for you 🌚",
+  "You are the best thing that ever happened to me 😌😚",
+  "May this special day be filled with infinite love and wonder for you 🤍",
+  "Happy birthday my love 😚😚",
+  "May you always continue to smile and happiness be yours forever 🤍😚🫂",
+  "I love you so much ❤😘😘😘"
+];
+
+const typeEl = document.getElementById("typewriter");
+let index = 0;
+
+function showNextSentence() {
+  if (index >= sentences.length) return;
+  typeEl.style.opacity = 0;
+  setTimeout(() => {
+    typeEl.textContent = sentences[index];
+    typeEl.style.opacity = 1;
+    index++;
+    setTimeout(showNextSentence, 3000);
+  }, 800);
+}
+
+const playBtn = document.getElementById("playBtn");
+const song = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+const confettiToggle = document.getElementById("confettiToggle");
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let confettiOn = false, W, H;
+
+function resize() {
+  W = canvas.width = canvas.clientWidth;
+  H = canvas.height = canvas.clientHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+class Confetto {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * -H;
+    this.w = 6 + Math.random() * 10;
+    this.h = this.w * 0.6;
+    this.vx = (Math.random() - 0.5) * 2;
+    this.vy = 2 + Math.random() * 4;
+    this.color = ["#ff6b6b","#ffd36b","#7fe0ff","#ffd6f0"][Math.floor(Math.random()*4)];
+  }
+}
+let confetti = Array.from({length:120}, ()=>new Confetto());
+
+function render() {
+  ctx.clearRect(0,0,W,H);
+  if(confettiOn){
+    for(let f of confetti){
+      f.x += f.vx; f.y += f.vy;
+      ctx.fillStyle = f.color;
+      ctx.fillRect(f.x, f.y, f.w, f.h);
+      if(f.y>H+40) f.reset();
+    }
+  }
+  requestAnimationFrame(render);
+}
+render();
+
+playBtn.addEventListener("click", ()=>{
+  song.play();
+  confettiOn = true;
+  showNextSentence();
+});
+
+confettiToggle.addEventListener("click", ()=>{
+  confettiOn = !confettiOn;
+  confettiToggle.textContent = confettiOn ? "Confetti: ON 🎉" : "Touch This 💫";
+});
+</script>
+</body>
+</html>
